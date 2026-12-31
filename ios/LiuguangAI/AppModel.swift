@@ -2,6 +2,8 @@ import Foundation
 import Combine
 import UIKit
 import UserNotifications
+import LLMEngine
+import SDEngine
 
 struct ModelFile: Identifiable {
     let url: URL
@@ -308,7 +310,11 @@ final class AppModel: ObservableObject {
     }
 
     func unloadSD() {
-        if sdBusy { showToast("正在生成中，请先取消"); return }
+        if sdBusy { showToast("正在生图中，请先取消"); return }
+        engineQueueCheck()
+    }
+
+    private func engineQueueCheck() {
         engineQueue.async {
             self.sd.unload()
             DispatchQueue.main.async {
