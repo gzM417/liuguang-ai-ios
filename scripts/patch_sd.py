@@ -23,5 +23,10 @@ new2 = '"${SD_FORCE[@]}" \\\n  "${SD_EXTRA[@]}"'
 assert s.count(old2) == 1, "SD_FORCE ref not unique"
 s = s.replace(old2, new2)
 
+# Fix hidden ObjC class symbols in framework bridges: export list cannot export hidden symbols.
+old_vis = "-fvisibility=hidden"
+assert s.count(old_vis) >= 2, "visibility flag occurrences too few"
+s = s.replace(old_vis, "-fvisibility=default")
+
 open(p, "w", encoding="utf-8").write(s)
 print("patched OK")
