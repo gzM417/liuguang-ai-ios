@@ -23,6 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Restore and patch build_all.sh
+        run: |
+          git fetch --depth=1 origin 5e20f894e2a1cabc4b395c59e3c7c26fab390c5a
+          git show 5e20f894e2a1cabc4b395c59e3c7c26fab390c5a:scripts/build_all.sh > scripts/build_all.sh
+          python3 scripts/patch_sd.py
+          bash -n scripts/build_all.sh
+
       - name: Show toolchain
         run: |
           sw_vers
