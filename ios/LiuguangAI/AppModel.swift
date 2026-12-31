@@ -181,7 +181,8 @@ final class ModelDownloader: NSObject, ObservableObject, URLSessionDownloadDeleg
             }
             return
         }
-        if let rd = ns.userInfo[NSURLSessionDownloadTaskResumeData] as? Data, !rd.isEmpty {
+        let rdKey = ns.userInfo.keys.first { "\($0)".hasSuffix("ResumeData") }
+        if let key = rdKey, let rd = ns.userInfo[key] as? Data, !rd.isEmpty {
             resumeData[p.fileName] = rd
         }
         DispatchQueue.main.async {

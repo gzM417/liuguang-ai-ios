@@ -6,7 +6,7 @@ OUT="$ROOT/build-frameworks"
 SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
 CXX="$(xcrun --sdk iphoneos --find clang++)"
 
-LLAMA_SHA="f48be4fe737031fc66055c8fc6e7e2af6d2d69c5"
+LLAMA_SHA="f48be4fe737031fc660e2fc8955b47f27f69af71"
 SD_SHA="400a53052b71177602590abfb33f8a39829d7d0a"
 
 mkdir -p "$WORK" "$OUT"
@@ -166,7 +166,7 @@ SD_SRC="$WORK/stable-diffusion.cpp"
 "$CXX" "${ARCH_FLAGS[@]}" -std=c++17 -O2 -fvisibility=hidden -fvisibility-inlines-hidden \
   -I"$SD_SRC/include" -I"$SD_SRC/ggml/include" -I"$ROOT/ios/engine" \
   -c "$ROOT/ios/engine/sd_core.cpp" -o "$WORK/obj/sd_core.o"
-"$CXX" "${ARCH_FLAGS[@]}" -std=c++17 -O2 -fvisibility=hidden -fvisibility-inlines-hidden -fobjc-arc \
+"$CXX" "${ARCH_FLAGS -std=c++17" -O2 -fvisibility=hidden -fvisibility-inlines-hidden -fobjc-arc \
   -I"$SD_SRC/include" -I"$SD_SRC/ggml/include" -I"$ROOT/ios/engine" -I"$ROOT/ios/bridge" \
   -c "$ROOT/ios/bridge/SDBridge.mm" -o "$WORK/obj/SDBridge.o"
 
@@ -226,6 +226,7 @@ SWIFTC="$(xcrun --sdk iphoneos --find swiftc)"
   "$ROOT/ios/LiuguangAI/Theme.swift" \
   "$ROOT/ios/LiuguangAI/AppModel.swift" \
   "$ROOT/ios/LiuguangAI/ChatPage.swift" \
+  "$ROOT/ios/LiuguangAI/Draw.swift" \
   "$ROOT/ios/LiuguangAI/DrawPage.swift" \
   "$ROOT/ios/LiuguangAI/ModelsPage.swift"
 cp "$ROOT/ios/Info.plist" "$APP/Info.plist"
