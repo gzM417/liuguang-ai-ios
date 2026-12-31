@@ -1,0 +1,60 @@
+name: iOS Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          cmake --version | head -1
+          swiftc --version | head -2
+
+      - name: Build unsigned IPA
+        id: build
+        run: |
+          set +e
+          bash scripts/build_all.sh 2>&1 | tee build.log
+          rc=${PIPESTATUS[0]}
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          echo "build exit code: $rc"
+          exit 0
+
+      - name: Publish build log tail to ci-logs branch
+        if: always()
+        run: |
+          set +e
+          if [ -f build.log ]; then tail -c 150000 build.log > logtail.txt; else echo "no build.log" > logtail.txt; fi
+          rm -rf /tmp/logrepo && mkdir -p /tmp/logrepo
+          cp logtail.txt /tmp/logrepo/logtail.txt
+          cd /tmp/logrepo
+          git init -q
+          git config user.email "ci@local"
+          git config user.name "ci"
+          git add logtail.txt
+          git commit -qm "ci log $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:ci-logs
+
+      - name: Upload release asset
+        if: steps.build.outputs.rc == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          ls -lh LiuguangAI_v1.0_unsigned.ipa
+          gh release delete v1.0-ios --yes --cleanup-tag 2>/dev/null || true
+          gh release create v1.0-ios LiuguangAI_v1.0_unsigned.ipa \
+            --title "流光 AI iOS v1.0 · 未签名 IPA" \
+            --notes "流光 AI iOS v1.0（未签名 IPA，需自行签名安装）。本地 DeepSeek 1.5B 对话 + 本地 SD1.5 生图，Metal GPU 加速，iOS 16.0+ arm64。"
