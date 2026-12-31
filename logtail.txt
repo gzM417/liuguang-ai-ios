@@ -1,0 +1,1000 @@
+==== [0/6] 环境检查 ====
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Xcode 16.4
+Build version 16F6
+cmake version 4.4.3
+swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+Target: x86_64-apple-macosx15.0
+SDK=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk
+15032385536
+4
+==== [1/6] 拉取源码 ====
+From https://github.com/ggml-org/llama.cpp
+ * branch            f48be4fe737031fc660e2fc8955b47f27f69af71 -> FETCH_HEAD
+From https://github.com/leejet/stable-diffusion.cpp
+ * branch            400a53052b71177602590abfb33f8a39829d7d0a -> FETCH_HEAD
+Submodule 'ggml' (https://github.com/leejet/ggml.git) registered for path 'ggml'
+Cloning into '/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml'...
+From https://github.com/leejet/ggml
+ * branch            1b15aef807daf06dd5b1818970f53a1f1855fc73 -> FETCH_HEAD
+Submodule path 'ggml': checked out '1b15aef807daf06dd5b1818970f53a1f1855fc73'
+==== [2/6] 编译 llama.cpp (iOS arm64 + Metal) ====
+-- The C compiler identification is AppleClang 17.0.0.17000013
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- llama.cpp version: 1.2.0-dev
+CMAKE_BUILD_TYPE=
+-- Found Git: /usr/local/bin/git (found version "2.55.0")
+-- The ASM compiler identification is AppleClang
+-- Found assembler: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: 
+-- GGML_SYSTEM_ARCH: ARM
+-- Including CPU backend
+-- Accelerate framework found
+-- ARM detected
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E - Failed
+-- Checking for ARM features using flags:
+-- Performing Test HAVE_DOTPROD
+-- Performing Test HAVE_DOTPROD - Failed
+-- Performing Test HAVE_SVE
+-- Performing Test HAVE_SVE - Failed
+-- Performing Test HAVE_MATMUL_INT8
+-- Performing Test HAVE_MATMUL_INT8 - Failed
+-- Performing Test HAVE_FMA
+-- Performing Test HAVE_FMA - Success
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC - Failed
+-- Performing Test HAVE_SME
+-- Performing Test HAVE_SME - Failed
+-- Adding CPU backend variant ggml-cpu:  
+-- Looking for dgemm_
+-- Looking for dgemm_ - found
+-- Found BLAS: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework
+-- BLAS found, Libraries: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework
+-- BLAS found, Includes: 
+-- Including BLAS backend
+-- Metal framework found
+-- Including METAL backend
+-- ggml version: 1.3.0
+-- ggml commit:  f48be4f
+-- Configuring done (71.7s)
+-- Generating done (0.5s)
+CMake Warning (unused-cli):
+  Manually-specified variables were not used by the project:
+
+    MTMD_VIDEO
+
+
+-- Build files have been written to: /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/ggml/src/ggml-blas/ggml-blas.cpp:142:13: warning: 'cblas_sgemm' is only available on iOS 16.4 or newer [-Wunguarded-availability-new]
+  142 |             cblas_sgemm(CblasRowMajor, CblasNoTrans, CblasTrans,
+      |             ^~~~~~~~~~~
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/ggml/src/ggml-blas/ggml-blas.cpp:11:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Headers/Accelerate.h:20:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Headers/../Frameworks/vecLib.framework/Headers/vecLib.h:66:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Frameworks/vecLib.framework/Headers/cblas_new.h:891:6: note: 'cblas_sgemm' has been marked as being introduced in iOS 16.4 here, but the deployment target is iOS 16.0.0
+  891 | void cblas_sgemm(const enum CBLAS_ORDER ORDER,
+      |      ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/ggml/src/ggml-blas/ggml-blas.cpp:142:13: note: enclose 'cblas_sgemm' in a __builtin_available check to silence this warning
+  142 |             cblas_sgemm(CblasRowMajor, CblasNoTrans, CblasTrans,
+      |             ^~~~~~~~~~~
+  143 |                         ne1, ne01, ne10,
+  144 |                         1.0f,   y, ne10,
+  145 |                                 x, ne00,
+  146 |                         0.0f,   d, ne01);
+      |                                          
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/ggml/src/ggml-blas/ggml-blas.cpp:207:5: warning: 'cblas_sgemm' is only available on iOS 16.4 or newer [-Wunguarded-availability-new]
+  207 |     cblas_sgemm(CblasRowMajor, transposeA, CblasNoTrans, m, n, k, 1.0, a, lda, b, n, 0.0, c, n);
+      |     ^~~~~~~~~~~
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/ggml/src/ggml-blas/ggml-blas.cpp:11:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Headers/Accelerate.h:20:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Headers/../Frameworks/vecLib.framework/Headers/vecLib.h:66:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Frameworks/vecLib.framework/Headers/cblas_new.h:891:6: note: 'cblas_sgemm' has been marked as being introduced in iOS 16.4 here, but the deployment target is iOS 16.0.0
+  891 | void cblas_sgemm(const enum CBLAS_ORDER ORDER,
+      |      ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/ggml/src/ggml-blas/ggml-blas.cpp:207:5: note: enclose 'cblas_sgemm' in a __builtin_available check to silence this warning
+  207 |     cblas_sgemm(CblasRowMajor, transposeA, CblasNoTrans, m, n, k, 1.0, a, lda, b, n, 0.0, c, n);
+      |     ^~~~~~~~~~~                                                                                 
+2 warnings generated.
+note: Run script build phase 'Generate CMakeFiles/ZERO_CHECK' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ZERO_CHECK' from project 'llama.cpp')
+note: Run script build phase 'Generate CMakeFiles/ALL_BUILD' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ALL_BUILD' from project 'llama.cpp')
+--- llama static libs ---
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama/ggml/src/ggml-blas/Release-iphoneos/libggml-blas.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama/ggml/src/ggml-metal/Release-iphoneos/libggml-metal.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama/ggml/src/Release-iphoneos/libggml-base.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama/ggml/src/Release-iphoneos/libggml-cpu.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama/ggml/src/Release-iphoneos/libggml.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama/src/Release-iphoneos/libllama.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama/vendor/hash/Release-iphoneos/libvendor-hash.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-llama/vendor/wuffs/Release-iphoneos/libvendor-wuffs.a
+==== [3/6] 编译 stable-diffusion.cpp (iOS arm64 + Metal) ====
+-- The C compiler identification is AppleClang 17.0.0.17000013
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The OBJC compiler identification is AppleClang 17.0.0.17000013
+-- The OBJCXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting OBJC compiler ABI info
+-- Detecting OBJC compiler ABI info - done
+-- Check for working OBJC compiler: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang - skipped
+-- Detecting OBJCXX compiler ABI info
+-- Detecting OBJCXX compiler ABI info - done
+-- Check for working OBJCXX compiler: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ - skipped
+-- Use Metal as backend stable-diffusion
+-- stable-diffusion.cpp version unknown
+-- stable-diffusion.cpp commit 400a530
+-- Build static library
+-- The ASM compiler identification is AppleClang
+-- Found assembler: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: 
+-- GGML_SYSTEM_ARCH: ARM
+-- Including CPU backend
+-- Accelerate framework found
+-- ARM detected
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E
+-- Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E - Failed
+-- Checking for ARM features using flags:
+-- Performing Test HAVE_DOTPROD
+-- Performing Test HAVE_DOTPROD - Failed
+-- Performing Test HAVE_SVE
+-- Performing Test HAVE_SVE - Failed
+-- Performing Test HAVE_MATMUL_INT8
+-- Performing Test HAVE_MATMUL_INT8 - Failed
+-- Performing Test HAVE_FMA
+-- Performing Test HAVE_FMA - Success
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC
+-- Performing Test HAVE_FP16_VECTOR_ARITHMETIC - Failed
+-- Performing Test HAVE_SME
+-- Performing Test HAVE_SME - Failed
+-- Adding CPU backend variant ggml-cpu:  
+-- Looking for dgemm_
+-- Looking for dgemm_ - found
+-- Found BLAS: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework
+-- BLAS found, Libraries: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework
+-- BLAS found, Includes: 
+-- Including BLAS backend
+-- Metal framework found
+-- Including METAL backend
+-- ggml version: 1.3.0
+-- ggml commit:  1b15aef
+-- Looking for include file alloca.h
+-- Looking for include file alloca.h - found
+-- Looking for include file stdint.h
+-- Looking for include file stdint.h - found
+-- Looking for include file sys/times.h
+-- Looking for include file sys/times.h - found
+-- Looking for include file sys/time.h
+-- Looking for include file sys/time.h - found
+-- Looking for include file sys/types.h
+-- Looking for include file sys/types.h - found
+-- Looking for include file unistd.h
+-- Looking for include file unistd.h - found
+-- Looking for include file inttypes.h
+-- Looking for include file inttypes.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of int
+-- Check size of int - done
+-- Check size of long
+-- Check size of long - done
+-- Check size of long long
+-- Check size of long long - done
+-- Check size of void*
+-- Check size of void* - done
+-- Looking for alloca
+-- Looking for alloca - found
+-- Configuring done (147.1s)
+-- Generating done (0.4s)
+-- Build files have been written to: /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-ext.cpp:34:65: warning: function 'ggml_ext_unhandled' could be declared with attribute 'noreturn' [-Wmissing-noreturn]
+   34 | static void ggml_ext_unhandled(ggml_tensor *, int, int, void *) {
+      |                                                                 ^
+1 warning generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-backend-meta.cpp:2740:1: warning: missing field 'event_query' initializer [-Wmissing-field-initializers]
+ 2740 | };
+      | ^
+1 warning generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-cpu/ops.cpp:6306:13: warning: enumeration value 'GGML_TYPE_F8_E5M2' not handled in switch [-Wswitch]
+ 6306 |     switch (src0->type) {
+      |             ^~~~~~~~~~
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-cpu/ops.cpp:6306:13: note: add missing switch cases
+ 6306 |     switch (src0->type) {
+      |             ^
+1 warning generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-cpu/ggml-cpu.cpp:211:1: warning: missing field 'event_query' initializer [-Wmissing-field-initializers]
+  211 | };
+      | ^
+1 warning generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-blas/ggml-blas.cpp:142:13: warning: 'cblas_sgemm' is only available on iOS 16.4 or newer [-Wunguarded-availability-new]
+  142 |             cblas_sgemm(CblasRowMajor, CblasNoTrans, CblasTrans,
+      |             ^~~~~~~~~~~
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-blas/ggml-blas.cpp:11:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Headers/Accelerate.h:20:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Headers/../Frameworks/vecLib.framework/Headers/vecLib.h:66:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Frameworks/vecLib.framework/Headers/cblas_new.h:891:6: note: 'cblas_sgemm' has been marked as being introduced in iOS 16.4 here, but the deployment target is iOS 16.0.0
+  891 | void cblas_sgemm(const enum CBLAS_ORDER ORDER,
+      |      ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-blas/ggml-blas.cpp:142:13: note: enclose 'cblas_sgemm' in a __builtin_available check to silence this warning
+  142 |             cblas_sgemm(CblasRowMajor, CblasNoTrans, CblasTrans,
+      |             ^~~~~~~~~~~
+  143 |                         ne1, ne01, ne10,
+  144 |                         1.0f,   y, ne10,
+  145 |                                 x, ne00,
+  146 |                         0.0f,   d, ne01);
+      |                                          
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-blas/ggml-blas.cpp:207:5: warning: 'cblas_sgemm' is only available on iOS 16.4 or newer [-Wunguarded-availability-new]
+  207 |     cblas_sgemm(CblasRowMajor, transposeA, CblasNoTrans, m, n, k, 1.0, a, lda, b, n, 0.0, c, n);
+      |     ^~~~~~~~~~~
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-blas/ggml-blas.cpp:11:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Headers/Accelerate.h:20:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Headers/../Frameworks/vecLib.framework/Headers/vecLib.h:66:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Accelerate.framework/Frameworks/vecLib.framework/Headers/cblas_new.h:891:6: note: 'cblas_sgemm' has been marked as being introduced in iOS 16.4 here, but the deployment target is iOS 16.0.0
+  891 | void cblas_sgemm(const enum CBLAS_ORDER ORDER,
+      |      ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-blas/ggml-blas.cpp:207:5: note: enclose 'cblas_sgemm' in a __builtin_available check to silence this warning
+  207 |     cblas_sgemm(CblasRowMajor, transposeA, CblasNoTrans, m, n, k, 1.0, a, lda, b, n, 0.0, c, n);
+      |     ^~~~~~~~~~~                                                                                 
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-blas/ggml-blas.cpp:279:1: warning: missing field 'event_query' initializer [-Wmissing-field-initializers]
+  279 | };
+      | ^
+3 warnings generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-metal/ggml-metal-device.m:103:12: warning: implicit conversion loses integer precision: 'NSUInteger' (aka 'unsigned long') to 'int' [-Wshorten-64-to-32]
+  103 |     return pipeline.pipeline->obj.maxTotalThreadsPerThreadgroup;
+      |     ~~~~~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-metal/ggml-metal-context.m:823:28: warning: implicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'int' [-Wshorten-64-to-32]
+  823 |         const int cb_idx = iter;
+      |                   ~~~~~~   ^~~~
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-metal/ggml-metal-context.m:11:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:6:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h:54:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CFBase.h:75:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/Block.h:52:36: note: expanded from macro 'Block_copy'
+   52 | #define Block_copy(...) ((__typeof(__VA_ARGS__))_Block_copy(__unsafe_forge_single(const void *, (const void *)(__VA_ARGS__))))
+      |                                    ^~~~~~~~~~~
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-metal/ggml-metal-context.m:823:28: warning: implicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'int' [-Wshorten-64-to-32]
+  823 |         const int cb_idx = iter;
+      |                   ~~~~~~   ^~~~
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-metal/ggml-metal-context.m:11:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:6:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h:54:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CFBase.h:75:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/Block.h:52:112: note: expanded from macro 'Block_copy'
+   52 | #define Block_copy(...) ((__typeof(__VA_ARGS__))_Block_copy(__unsafe_forge_single(const void *, (const void *)(__VA_ARGS__))))
+      |                                                                                                                ^~~~~~~~~~~
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-metal/ggml-metal-context.m:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-metal/ggml-metal-context.h:3:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/src/ggml-metal/ggml-metal-device.h:3:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:40:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h:56:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/stdint.h:52:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/sys/_types.h:32:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/sys/cdefs.h:956:
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/ptrcheck.h:176:42: note: expanded from macro '__unsafe_forge_single'
+  176 | #define __unsafe_forge_single(T, P) ((T)(P))
+      |                                          ^
+2 warnings generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/wan.cpp:2:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/wan.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/wan.hpp:9:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_extend_backend.h:11:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vision_encoder.cpp:5:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vision_encoder.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vision_encoder.h:6:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/model_runtime.h:8:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_extend_backend.h:11:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae_tiling.cpp:1:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vae.cpp:14:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vae.cpp:14:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:70:10: warning: 'init_params' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   70 |     void init_params(ggml_context* ctx, const String2TensorStorage& tensor_storage_map = {}, const std::string prefix = "") {
+      |          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vae.cpp:14:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:14:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/common/block.hpp:8:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/common/ggml_block.hpp:34:18: note: overridden virtual function is here
+   34 |     virtual void init_params(ggml_context* ctx, const String2TensorStorage& tensor_storage_map = {}, const std::string prefix = "") {}
+      |                  ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vae.cpp:14:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:885:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  885 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vae.cpp:14:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vae.cpp:15:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/ltx_vae.hpp:16:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/wan_vae.hpp:1439:13: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+ 1439 |         int get_encoder_output_channels(int input_channels) {
+      |             ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/vae.cpp:14:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+4 warnings generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:390:31: warning: 'codecvt_utf8<char32_t>' is deprecated [-Wdeprecated-declarations]
+  390 |     std::wstring_convert<std::codecvt_utf8<char32_t>, char32_t> converter;
+      |                               ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:5:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/codecvt:193:28: note: 'codecvt_utf8<char32_t>' has been explicitly marked deprecated here
+  193 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8 : public __codecvt_utf8<_Elem> {
+      |                            ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.h:4:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/media.h:4:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/cstdint:143:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:731:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  731 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:696:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  696 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:390:10: warning: 'wstring_convert<std::codecvt_utf8<char32_t>, char32_t>' is deprecated [-Wdeprecated-declarations]
+  390 |     std::wstring_convert<std::codecvt_utf8<char32_t>, char32_t> converter;
+      |          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.h:11:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/vector:3023:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/locale:3145:28: note: 'wstring_convert<std::codecvt_utf8<char32_t>, char32_t>' has been explicitly marked deprecated here
+ 3145 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |                            ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.h:4:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/media.h:4:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/cstdint:143:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:731:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  731 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:696:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  696 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:395:31: warning: 'codecvt_utf8<char32_t>' is deprecated [-Wdeprecated-declarations]
+  395 |     std::wstring_convert<std::codecvt_utf8<char32_t>, char32_t> converter;
+      |                               ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:5:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/codecvt:193:28: note: 'codecvt_utf8<char32_t>' has been explicitly marked deprecated here
+  193 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8 : public __codecvt_utf8<_Elem> {
+      |                            ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.h:4:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/media.h:4:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/cstdint:143:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:731:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  731 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:696:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  696 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:395:10: warning: 'wstring_convert<std::codecvt_utf8<char32_t>, char32_t>' is deprecated [-Wdeprecated-declarations]
+  395 |     std::wstring_convert<std::codecvt_utf8<char32_t>, char32_t> converter;
+      |          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.h:11:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/vector:3023:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/locale:3145:28: note: 'wstring_convert<std::codecvt_utf8<char32_t>, char32_t>' has been explicitly marked deprecated here
+ 3145 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |                            ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/util.h:4:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/media.h:4:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/cstdint:143:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:731:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  731 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:696:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  696 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+4 warnings generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/text_encoder.cpp:5:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/text_encoder.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/text_encoder.h:6:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/model_runtime.h:8:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_extend_backend.h:11:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sensenova_u1.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/sensenova_u1.h:16:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sensenova_u1.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/sensenova_u1.h:13:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_extend.h:9:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_extensions.h:4:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd3.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd3.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:12:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.h:16:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:12:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.h:16:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd.cpp:4:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd.cpp:4:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:70:10: warning: 'init_params' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   70 |     void init_params(ggml_context* ctx, const String2TensorStorage& tensor_storage_map = {}, const std::string prefix = "") {
+      |          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:23:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/clip.hpp:8:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/common/ggml_block.hpp:34:18: note: overridden virtual function is here
+   34 |     virtual void init_params(ggml_context* ctx, const String2TensorStorage& tensor_storage_map = {}, const std::string prefix = "") {}
+      |                  ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd.cpp:4:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:885:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  885 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/sd.cpp:4:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+4 warnings generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/ops/relay_vsr.cpp:8:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/upscaler/flash_vsr.hpp:5:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/relay_vsr.cpp:6:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/upscaler/flash_vsr.hpp:5:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/ops/preview.cpp:14:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/pixart.cpp:2:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/pixart.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/pixart.hpp:8:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/pe_cache.h:11:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/pixart.cpp:3:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/pixart.cpp:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:70:10: warning: 'init_params' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   70 |     void init_params(ggml_context* ctx, const String2TensorStorage& tensor_storage_map = {}, const std::string prefix = "") {
+      |          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/pixart.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/pixart.hpp:13:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/common/ggml_block.hpp:34:18: note: overridden virtual function is here
+   34 |     virtual void init_params(ggml_context* ctx, const String2TensorStorage& tensor_storage_map = {}, const std::string prefix = "") {}
+      |                  ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/pixart.cpp:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:885:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  885 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/pixart.cpp:3:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+4 warnings generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/model_runtime.cpp:7:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/model_runtime.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/model_runtime.h:8:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_extend_backend.h:11:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/model_runtime.cpp:27:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+2 warnings generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/minit2i.cpp:2:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/minit2i.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/minit2i.hpp:12:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/pe_cache.h:11:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/ming_image.cpp:2:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/ming_image.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/ming_image.hpp:4:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/pe_cache.h:11:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/ltxav.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/ltxav.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:12:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.h:16:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/llm_conditioner.cpp:22:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/llm_conditioner.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/llm_conditioner.h:6:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model.h:9:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/llada_image.cpp:2:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/llada_image.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/llada_image.hpp:6:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/pe_cache.h:11:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/lingbot_video.cpp:1:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/lingbot_video.hpp:373:22: warning: 'forward' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  373 |         ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* x) {
+      |                      ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/lingbot_video.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/lingbot_video.hpp:17:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/flux.hpp:12:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/adapter/pulid.hpp:6:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/common/block.hpp:8:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/common/ggml_block.hpp:61:26: note: overridden virtual function is here
+   61 |     virtual ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* x) = 0;
+      |                          ^
+1 warning generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/image_metadata.cpp:416:39: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+  416 |             std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> converter;
+      |                                       ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/image_metadata.cpp:6:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+  568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+      |                            ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/image_metadata.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/api.h:4:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/exception:79:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:731:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  731 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:696:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  696 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/image_metadata.cpp:416:18: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+  416 |             std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> converter;
+      |                  ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/image_metadata.cpp:2:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/metadata.h:6:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/vector:3023:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/locale:3145:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+ 3145 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |                            ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/image_metadata.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/api/api.h:4:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/exception:79:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:731:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  731 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__config:696:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  696 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+2 warnings generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/ops/image.cpp:22:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/thirdparty/stb_image_write.h:780:13: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  780 |       len = sprintf(buffer, "EXPOSURE=          1.0000000000000\n\n-Y %d +X %d\n", y, x);
+      |             ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/ops/image.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/ops/image.h:4:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/filesystem:540:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__filesystem/directory_entry.h:19:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__filesystem/filesystem_error.h:14:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__filesystem/path.h:26:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/string:591:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__algorithm/remove.h:12:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__algorithm/find.h:31:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/cwchar:114:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/wchar.h:127:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/wchar.h:67:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/_wchar.h:91:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/stdio.h:108:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/stdio.h:61:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/ops/image.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/ops/image.h:4:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/filesystem:540:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__filesystem/directory_entry.h:13:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__chrono/time_point.h:13:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__chrono/duration.h:20:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/limits:581:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/type_traits:472:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/__type_traits/is_trivially_copyable.h:14:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/cstdint:145:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/c++/v1/stdint.h:124:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h:56:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/stdint.h:52:
+In file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/sys/_types.h:32:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/hidream_o1.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/hidream_o1.hpp:18:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/hidream_o1.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/hidream_o1.hpp:13:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.h:16:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_tensor_utils.cpp:21:88: warning: format specifies type 'size_t' (aka 'unsigned long') but the argument has type 'int64_t' (aka 'long long') [-Wformat]
+   21 |     printf("%s (%s): shape(%zu, %zu, %zu, %zu)\n", mark, ggml_type_name(tensor->type), tensor->ne[0], tensor->ne[1], tensor->ne[2], tensor->ne[3]);
+      |                            ~~~                                                         ^~~~~~~~~~~~~
+      |                            %lld
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_tensor_utils.cpp:21:103: warning: format specifies type 'size_t' (aka 'unsigned long') but the argument has type 'int64_t' (aka 'long long') [-Wformat]
+   21 |     printf("%s (%s): shape(%zu, %zu, %zu, %zu)\n", mark, ggml_type_name(tensor->type), tensor->ne[0], tensor->ne[1], tensor->ne[2], tensor->ne[3]);
+      |                                 ~~~                                                                   ^~~~~~~~~~~~~
+      |                                 %lld
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_tensor_utils.cpp:21:118: warning: format specifies type 'size_t' (aka 'unsigned long') but the argument has type 'int64_t' (aka 'long long') [-Wformat]
+   21 |     printf("%s (%s): shape(%zu, %zu, %zu, %zu)\n", mark, ggml_type_name(tensor->type), tensor->ne[0], tensor->ne[1], tensor->ne[2], tensor->ne[3]);
+      |                                      ~~~                                                                             ^~~~~~~~~~~~~
+      |                                      %lld
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_tensor_utils.cpp:21:133: warning: format specifies type 'size_t' (aka 'unsigned long') but the argument has type 'int64_t' (aka 'long long') [-Wformat]
+   21 |     printf("%s (%s): shape(%zu, %zu, %zu, %zu)\n", mark, ggml_type_name(tensor->type), tensor->ne[0], tensor->ne[1], tensor->ne[2], tensor->ne[3]);
+      |                                           ~~~                                                                                       ^~~~~~~~~~~~~
+      |                                           %lld
+4 warnings generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/flux.cpp:2:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/flux.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/flux.hpp:7:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/ggml_extend_backend.h:11:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml-backend.h:3:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/bindings/components.cpp:26:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+1 warning generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:17:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:453:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  453 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:17:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:70:10: warning: 'init_params' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   70 |     void init_params(ggml_context* ctx, const String2TensorStorage& tensor_storage_map = {}, const std::string prefix = "") {
+      |          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:15:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/control.hpp:6:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/common/block.hpp:8:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/common/ggml_block.hpp:34:18: note: overridden virtual function is here
+   34 |     virtual void init_params(ggml_context* ctx, const String2TensorStorage& tensor_storage_map = {}, const std::string prefix = "") {}
+      |                  ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:17:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:885:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  885 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:17:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:18:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/hunyuan_vae.hpp:13:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/wan_vae.hpp:1439:13: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+ 1439 |         int get_encoder_output_channels(int input_channels) {
+      |             ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:17:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/tae.hpp:804:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  804 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:17:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/tae.hpp:890:9: warning: 'get_encoder_output_channels' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  890 |     int get_encoder_output_channels(int input_channels) {
+      |         ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/dgl/models/component_builders.cpp:17:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/auto_encoder_kl.hpp:6:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/vae/vae.hpp:214:17: note: overridden virtual function is here
+  214 |     virtual int get_encoder_output_channels(int input_channels) = 0;
+      |                 ^
+6 warnings generated.
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/anima.cpp:2:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/conditioning/conditioner.hpp:25:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/te/llm.hpp:1535:26: warning: 'ggml_gated_delta_net' is deprecated: use ggml_gated_delta_net_ext instead [-Wdeprecated-declarations]
+ 1535 |             auto out   = ggml_gated_delta_net(c, q, k, v, decay, beta, state, 1);
+      |                          ^
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/integrations/anima.cpp:1:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/model/diffusion/anima.hpp:10:
+In file included from /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/src/core/pe_cache.h:11:
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:2526:5: note: 'ggml_gated_delta_net' has been explicitly marked deprecated here
+ 2526 |     GGML_DEPRECATED(GGML_API struct ggml_tensor * ggml_gated_delta_net(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/stable-diffusion.cpp/ggml/include/ggml.h:19:61: note: expanded from macro 'GGML_DEPRECATED'
+   19 | #    define GGML_DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                             ^
+1 warning generated.
+note: Run script build phase 'Generate CMakeFiles/ZERO_CHECK' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ZERO_CHECK' from project 'stable-diffusion')
+note: Run script build phase 'Generate CMakeFiles/ALL_BUILD' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ALL_BUILD' from project 'stable-diffusion')
+--- sd static libs ---
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/build/onig.build/Release-iphoneos/libonig.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/build/sd-utf8proc.build/Release-iphoneos/libsd-utf8proc.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/build/zip.build/Release-iphoneos/libzip.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/ggml/src/ggml-blas/Release-iphoneos/libggml-blas.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/ggml/src/ggml-metal/Release-iphoneos/libggml-metal.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/ggml/src/Release-iphoneos/libggml-base.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/ggml/src/Release-iphoneos/libggml-cpu.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/ggml/src/Release-iphoneos/libggml.a
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/build-sd/Release-iphoneos/libstable-diffusion.a
+==== [4/6] 链接 LLMEngine.framework ====
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/ios/engine/llm_core.cpp:208:29: warning: 'llama_batch_init' is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]
+  208 |         llama_batch batch = llama_batch_init(n, 0, 1);
+      |                             ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:998:5: note: 'llama_batch_init' has been explicitly marked deprecated here
+  998 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:30:56: note: expanded from macro 'DEPRECATED'
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                        ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/ios/engine/llm_core.cpp:217:18: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+  217 |         int rc = llama_decode(ctx_, batch);
+      |                  ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:1031:5: note: 'llama_decode' has been explicitly marked deprecated here
+ 1031 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:30:56: note: expanded from macro 'DEPRECATED'
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                        ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/ios/engine/llm_core.cpp:218:9: warning: 'llama_batch_free' is deprecated: use llama_batch_ext_free instead [-Wdeprecated-declarations]
+  218 |         llama_batch_free(batch);
+      |         ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:1005:5: note: 'llama_batch_free' has been explicitly marked deprecated here
+ 1005 |     DEPRECATED(LLAMA_API void llama_batch_free(struct llama_batch batch),
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:30:56: note: expanded from macro 'DEPRECATED'
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                        ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/ios/engine/llm_core.cpp:260:28: warning: 'llama_batch_get_one' is deprecated: use llama_batch_ext_init and llama_batch_ext_add_token instead [-Wdeprecated-declarations]
+  260 |         llama_batch next = llama_batch_get_one(&id, 1);
+      |                            ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:986:5: note: 'llama_batch_get_one' has been explicitly marked deprecated here
+  986 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_get_one(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:30:56: note: expanded from macro 'DEPRECATED'
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                        ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/ios/engine/llm_core.cpp:261:13: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+  261 |         if (llama_decode(ctx_, next) != 0) break;
+      |             ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:1031:5: note: 'llama_decode' has been explicitly marked deprecated here
+ 1031 |     DEPRECATED(LLAMA_API int32_t llama_decode(
+      |     ^
+/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/llama.cpp/include/llama.h:30:56: note: expanded from macro 'DEPRECATED'
+   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
+      |                                                        ^
+5 warnings generated.
+==== [5/6] 链接 SDEngine.framework ====
+==== [6/6] 编译 SwiftUI App 并打包未签名 IPA ====
+ 36M	/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/app/LiuguangAI.app
+ 13M	/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/app/LiuguangAI.app/Frameworks/LLMEngine.framework
+ 22M	/Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/build/app/LiuguangAI.app/Frameworks/SDEngine.framework
+-rw-r--r--  1 runner  staff    10M Dec 31 15:41 /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/LiuguangAI_v1.0_unsigned.ipa
+==== DONE: /Users/runner/work/liuguang-ai-ios/liuguang-ai-ios/LiuguangAI_v1.0_unsigned.ipa ====
